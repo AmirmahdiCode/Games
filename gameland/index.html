@@ -3,220 +3,312 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منوی بازی‌ها</title>
+    <title>گیم‌لند | مرکز بازی‌ها</title>
     <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/iran-sans-font@v1.0.0/dist/font-face.css" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg: #faf5ff;
+            --bg2: #f3e8ff;
+            --bg3: #e9d5ff;
+            --primary: #a855f7;
+            --primary-dark: #9333ea;
+            --primary-light: #c084fc;
+            --primary-rgb: 168, 85, 247;
+            --dark: #1e1b2e;
+            --text: #4a4458;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --card-bg: #ffffff;
+            --shadow: 3px 3px 0 #000000;
+            --radius: 12px;
+            --border: 1px solid #000000;
         }
+
+        [data-theme="dark"] {
+            --bg: #1e1b2e;
+            --bg2: #2d2a3e;
+            --bg3: #3d3a4e;
+            --primary: #c084fc;
+            --primary-dark: #a855f7;
+            --primary-light: #d8b4fe;
+            --primary-rgb: 192, 132, 252;
+            --dark: #f1f5f9;
+            --text: #e2e8f0;
+            --text-light: #94a3b8;
+            --white: #2d2a3e;
+            --card-bg: #2d2a3e;
+            --shadow: 3px 3px 0 #000000;
+            --border: 1px solid #475569;
+        }
+
+        [data-animation="off"] * { animation: none !important; transition: none !important; }
+
+        * { 
+            margin: 0; padding: 0; box-sizing: border-box;
+            -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+            -webkit-user-drag: none; user-drag: none;
+        }
+        img { pointer-events: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; user-drag: none; }
+        input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 
         body {
-            font-family: 'IRANSans', Tahoma, sans-serif;
-            background: #faf5ff;
-            color: #4a4458;
+            font-family: 'Digi Kian Grunge', 'IRANSans', Tahoma, sans-serif;
+            background: var(--bg);
+            color: var(--text);
             min-height: 100vh;
-            padding: 20px 12px;
-            position: relative;
-            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: font-family 0.3s ease;
         }
 
-        .floating-icons {
-            position: fixed;
+        .bg-animation { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 40%, var(--bg3) 80%); }
+
+        .header {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--primary);
+            padding: 10px 20px;
+            position: sticky;
             top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
         }
 
-        .floating-icon {
-            position: absolute;
-            animation: floatAround 20s linear infinite;
-            opacity: 0.1;
-            color: #a855f7;
+        [data-theme="dark"] .header {
+            background: rgba(45, 42, 62, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--primary);
         }
 
-        @keyframes floatAround {
-            0% {
-                transform: translate(0, 0) rotate(0deg) scale(1);
-            }
-            25% {
-                transform: translate(30px, -40px) rotate(90deg) scale(1.2);
-            }
-            50% {
-                transform: translate(-20px, -80px) rotate(180deg) scale(0.9);
-            }
-            75% {
-                transform: translate(40px, -50px) rotate(270deg) scale(1.1);
-            }
-            100% {
-                transform: translate(0, 0) rotate(360deg) scale(1);
-            }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; max-width: 600px; margin: 0 auto; }
+        .header-right { display: flex; align-items: center; gap: 10px; }
+
+        .header-logo {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden; padding: 2px;
+            border: 1px solid var(--primary);
+        }
+        .header-logo img { width: 100%; height: 100%; object-fit: contain; }
+        .header-title { font-size: 18px; font-weight: 800; color: var(--dark); }
+        .header-title .t-accent { color: var(--primary); }
+        .header-subtitle { font-size: 8px; color: var(--text-light); }
+
+        .main-container {
+            position: relative; z-index: 5;
+            max-width: 600px; width: 100%;
+            margin: 16px auto; padding: 0 12px 90px;
+            display: flex; flex-direction: column; gap: 12px;
         }
 
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
+        .section-title {
+            font-size: 13px; font-weight: 800; color: var(--dark);
+            display: flex; align-items: center; gap: 8px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed var(--text-light); padding-bottom: 8px;
         }
+        .section-title i { color: var(--primary); }
 
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
+        .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 
         .game-card {
-            background: #ffffff;
-            border: 2px solid #000000;
-            border-radius: 4px;
-            overflow: hidden;
-            box-shadow: 3px 3px 0 #000000;
-            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            cursor: pointer;
-            animation: fadeInUp 0.5s ease backwards;
+            background: var(--card-bg); border: var(--border); border-radius: var(--radius);
+            overflow: hidden; box-shadow: var(--shadow); cursor: pointer;
+            transition: all 0.2s ease;
         }
+        .game-card:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #000; }
 
-        .game-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 5px 5px 0 #000000;
-        }
-
-        .game-card:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0 #000000;
-        }
-
-        .game-image {
+        .game-image-wrapper {
+            position: relative;
             width: 100%;
-            aspect-ratio: 16/9;
-            object-fit: cover;
-            border-bottom: 2px solid #000000;
-            display: block;
+            aspect-ratio: 1/1;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+        .game-image {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        .game-badge {
+            position: absolute; top: 8px; right: 8px;
+            background: rgba(255,255,255,.85); color: var(--primary);
+            font-size: 7px; font-weight: 800; padding: 3px 8px;
+            border-radius: 10px; border: var(--border);
         }
 
         .game-info {
-            padding: 10px 12px;
-            border-top: 3px solid #a855f7;
+            padding: 12px;
         }
-
         .game-title {
-            font-size: 12px;
-            font-weight: 700;
-            color: #a855f7;
-            margin-bottom: 4px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            font-size: 11px; font-weight: 800; color: var(--dark);
+            margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            display: flex; align-items: center; gap: 6px;
         }
-
+        .game-title .dot {
+            width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+        }
         .game-desc {
-            font-size: 9px;
-            color: #6b7280;
-            line-height: 1.5;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+            font-size: 8px; color: var(--text-light); line-height: 1.6;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
         }
+        .game-footer {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-top: 8px; padding-top: 8px;
+            border-top: 1px solid var(--bg3);
+        }
+        .game-status {
+            font-size: 7px; font-weight: 700; padding: 2px 8px; border-radius: 8px;
+            border: var(--border); flex-shrink: 0;
+        }
+        .game-status.online { background: #d1fae5; color: #059669; }
+        .game-status.soon { background: #fef3c7; color: #d97706; }
+        .game-arrow { color: var(--text-light); font-size: 10px; }
 
-        @keyframes fadeInUp {
-            from { transform: translateY(20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
+        .empty-state {
+            text-align: center; padding: 40px 20px;
+            color: var(--text-light); font-size: 10px;
+            background: var(--card-bg); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
         }
+        .empty-state i { font-size: 40px; color: var(--primary); margin-bottom: 10px; display: block; }
+
+        @media(max-width: 480px) { .games-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-    <div class="floating-icons" id="floatingIcons"></div>
 
-    <div class="container">
+    <div class="bg-animation"></div>
+
+    <header class="header">
+        <div class="header-inner">
+            <div class="header-right">
+                <div class="header-logo"><img src="https://cdn.imgurl.ir/uploads/f30974_InShot_20260821_174101103.png" alt="GameLand" draggable="false" oncontextmenu="return false;" ondragstart="return false;"></div>
+                <div>
+                    <div class="header-title">گیم<span class="t-accent">لند</span></div>
+                    <div class="header-subtitle">مرکز بازی‌های سرگرم‌کننده</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="section-title"><i class="bi bi-controller"></i> بازی‌های موجود</div>
         <div class="games-grid" id="gamesGrid"></div>
-    </div>
+    </main>
 
     <script>
         (function() {
-            const webApp = window.Eitaa?.WebApp;
+            var webApp = window.Eitaa?.WebApp;
             
             if (webApp) {
                 webApp.ready();
                 webApp.expand();
+                webApp.BackButton.show();
+                webApp.BackButton.onClick(function() {
+                    webApp.close();
+                });
             }
 
-            const gameIcons = [
-                'fa-gamepad', 'fa-dice', 'fa-chess', 'fa-puzzle-piece',
-                'fa-trophy', 'fa-star', 'fa-crown', 'fa-ghost',
-                'fa-chess-knight', 'fa-chess-queen', 'fa-chess-rook', 'fa-chess-bishop',
-                'fa-chess-pawn', 'fa-dice-d6', 'fa-dice-d20', 'fa-dragon',
-                'fa-dungeon', 'fa-hat-wizard', 'fa-skull', 'fa-fire',
-                'fa-bolt', 'fa-gem', 'fa-coins', 'fa-medal',
-                'fa-heart', 'fa-music', 'fa-wand-magic-sparkles', 'fa-shield-halved',
-                'fa-sword', 'fa-robot', 'fa-rocket', 'fa-meteor',
-                'fa-diamond', 'fa-clover', 'fa-sparkles', 'fa-wand-sparkles'
-            ];
+            document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+            document.addEventListener('dragstart', function(e) { e.preventDefault(); });
+            document.addEventListener('copy', function(e) { e.preventDefault(); });
+            document.addEventListener('cut', function(e) { e.preventDefault(); });
 
-            const floatingIcons = document.getElementById('floatingIcons');
-            
-            let iconsHTML = '';
-            gameIcons.forEach((icon, index) => {
-                const left = Math.random() * 90;
-                const top = Math.random() * 90;
-                const size = 20 + Math.random() * 30;
-                const delay = Math.random() * 5;
-                const duration = 15 + Math.random() * 15;
-                
-                iconsHTML += `
-                    <i class="fa-solid ${icon} floating-icon" 
-                       style="left: ${left}%; top: ${top}%; font-size: ${size}px; 
-                              animation-delay: ${delay}s; animation-duration: ${duration}s;">
-                    </i>
-                `;
-            });
-            
-            floatingIcons.innerHTML = iconsHTML;
+            function getSettings() {
+                try {
+                    var raw = localStorage.getItem('quizicoSettings');
+                    if (!raw) return { theme:'light', primaryColor:'#a855f7', animation:true, language:'fa' };
+                    var p = JSON.parse(raw);
+                    if (!p.theme) p.theme = 'light';
+                    if (!p.primaryColor) p.primaryColor = '#a855f7';
+                    if (p.animation === undefined) p.animation = true;
+                    if (!p.language) p.language = 'fa';
+                    return p;
+                } catch(e) { return { theme:'light', primaryColor:'#a855f7', animation:true, language:'fa' }; }
+            }
 
-            const games = [
+            function hexToRgb(h) { var r = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(h); return r ? { r:parseInt(r[1],16), g:parseInt(r[2],16), b:parseInt(r[3],16) } : { r:168,g:85,b:247 }; }
+            function shadeColor(c,p){var r=hexToRgb(c);var rr=Math.max(0,Math.min(255,r.r+p));var gg=Math.max(0,Math.min(255,r.g+p));var bb=Math.max(0,Math.min(255,r.b+p));return '#'+((1<<24)+(rr<<16)+(gg<<8)+bb).toString(16).slice(1);}
+
+            function applyTheme() {
+                var s = getSettings();
+                var t = s.theme || 'light';
+                var p = s.primaryColor || '#a855f7';
+                document.documentElement.setAttribute('data-theme', t);
+                if (t === 'dark') {
+                    document.documentElement.style.setProperty('--primary', shadeColor(p, 40));
+                    document.documentElement.style.setProperty('--primary-dark', p);
+                    document.documentElement.style.setProperty('--primary-light', shadeColor(p, 80));
+                    document.documentElement.style.setProperty('--primary-rgb', hexToRgb(shadeColor(p, 40)).r + ',' + hexToRgb(shadeColor(p, 40)).g + ',' + hexToRgb(shadeColor(p, 40)).b);
+                } else {
+                    document.documentElement.style.setProperty('--primary', p);
+                    document.documentElement.style.setProperty('--primary-dark', shadeColor(p, -30));
+                    document.documentElement.style.setProperty('--primary-light', shadeColor(p, 50));
+                    document.documentElement.style.setProperty('--primary-rgb', hexToRgb(p).r + ',' + hexToRgb(p).g + ',' + hexToRgb(p).b);
+                }
+                if (s.animation === false) { document.documentElement.setAttribute('data-animation', 'off'); }
+                else { document.documentElement.removeAttribute('data-animation'); }
+            }
+
+            applyTheme();
+
+            var games = [
                 {
-                    image: 'https://cdn.imgurl.ir/uploads/c5429_InShot_20260819_161157857.jpg',
+                    image: 'https://cdn.imgurl.ir/uploads/p633014__.jpg',
                     title: 'کوییزیکو',
-                    desc: 'بازی کوییز آنلاین با رقابت و امتیاز',
+                    desc: 'مسابقه آنلاین با رقابت، لیگ و جایزه',
                     color: '#a855f7',
+                    badge: 'فعال',
+                    status: 'online',
                     link: 'https://eitaa.com/gameland_app/Quizico'
+                },
+                {
+                    image: '',
+                    icon: 'bi-controller',
+                    title: 'بازی جدید',
+                    desc: 'به زودی...',
+                    color: '#94a3b8',
+                    badge: 'به زودی',
+                    status: 'soon',
+                    link: ''
                 }
             ];
 
-            const gamesGrid = document.getElementById('gamesGrid');
+            var gamesGrid = document.getElementById('gamesGrid');
             
-            gamesGrid.innerHTML = games.map((game, index) => {
-                return `
-                    <div class="game-card" style="animation-delay: ${index * 0.1}s" onclick="openGame(${index})">
-                        <img src="${game.image}" class="game-image" alt="${game.title}" style="background: ${game.color};">
-                        <div class="game-info" style="border-top-color: ${game.color};">
-                            <div class="game-title" style="color: ${game.color};">${game.title}</div>
-                            <div class="game-desc">${game.desc}</div>
-                        </div>
-                    </div>
-                `;
+            gamesGrid.innerHTML = games.map(function(game, index) {
+                var imageHtml = game.image ? 
+                    '<img src="' + game.image + '" class="game-image" alt="' + game.title + '" draggable="false" oncontextmenu="return false;" ondragstart="return false;">' : 
+                    '<div class="game-image" style="display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff;"><i class="bi ' + (game.icon || 'bi-controller') + '"></i></div>';
+                
+                var onclick = game.link ? ' onclick="openGame(\'' + game.link + '\')"' : '';
+                
+                return '<div class="game-card"' + onclick + '>' +
+                    '<div class="game-image-wrapper">' + imageHtml +
+                    '<span class="game-badge">' + game.badge + '</span></div>' +
+                    '<div class="game-info">' +
+                    '<div class="game-title"><span class="dot" style="background:' + game.color + ';"></span>' + game.title + '</div>' +
+                    '<div class="game-desc">' + game.desc + '</div>' +
+                    '<div class="game-footer">' +
+                    '<span class="game-status ' + game.status + '">' + (game.status === 'online' ? 'در دسترس' : 'به زودی') + '</span>' +
+                    (game.link ? '<i class="bi bi-chevron-left game-arrow"></i>' : '') +
+                    '</div></div></div>';
             }).join('');
 
-            window.openGame = function(index) {
-                if (webApp) {
-                    webApp.HapticFeedback?.impactOccurred('light');
+            window.openGame = function(link) {
+                if (webApp && webApp.HapticFeedback) {
+                    webApp.HapticFeedback.impactOccurred('light');
                 }
-                
-                const game = games[index];
-                
-                if (game.link) {
-                    if (webApp) {
-                        webApp.openEitaaLink(game.link);
-                    } else {
-                        window.open(game.link, '_blank');
-                    }
+                if (webApp && webApp.openEitaaLink) {
+                    webApp.openEitaaLink(link);
+                } else {
+                    window.open(link, '_blank');
                 }
             };
         })();

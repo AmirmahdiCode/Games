@@ -12,10 +12,10 @@
             --bg: #faf5ff;
             --bg2: #f3e8ff;
             --bg3: #e9d5ff;
-            --primary: #a855f7;
-            --primary-dark: #9333ea;
-            --primary-light: #c084fc;
-            --primary-rgb: 168, 85, 247;
+            --primary: #f59e0b;
+            --primary-dark: #d97706;
+            --primary-light: #fbbf24;
+            --primary-rgb: 245, 158, 11;
             --dark: #1e1b2e;
             --text: #4a4458;
             --text-light: #6b7280;
@@ -30,10 +30,10 @@
             --bg: #1e1b2e;
             --bg2: #2d2a3e;
             --bg3: #3d3a4e;
-            --primary: #c084fc;
-            --primary-dark: #a855f7;
-            --primary-light: #d8b4fe;
-            --primary-rgb: 192, 132, 252;
+            --primary: #fbbf24;
+            --primary-dark: #f59e0b;
+            --primary-light: #fcd34d;
+            --primary-rgb: 251, 191, 36;
             --dark: #f1f5f9;
             --text: #e2e8f0;
             --text-light: #94a3b8;
@@ -63,7 +63,7 @@
             transition: font-family 0.3s ease;
         }
 
-        .bg-animation { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 40%, var(--bg3) 80%); }
+        .bg-animation { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; background: linear-gradient(135deg, #fef3c7 0%, #fde68a 40%, #f59e0b 80%); }
 
         .header {
             position: relative;
@@ -94,8 +94,9 @@
             background: var(--primary);
             display: flex; align-items: center; justify-content: center;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            overflow: hidden; padding: 2px;
+            overflow: hidden;
             border: 1px solid var(--primary);
+            padding: 0;
         }
         .header-logo img { width: 100%; height: 100%; object-fit: cover; }
         .header-title { font-size: 18px; font-weight: 800; color: var(--dark); }
@@ -182,6 +183,35 @@
         .game-status.soon { background: #fef3c7; color: #d97706; }
         .game-arrow { color: var(--text-light); font-size: 10px; }
 
+        .support-notification {
+            position: fixed; top: 75px; right: 5%; left: 5%;
+            max-width: 400px; margin: 0 auto;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            padding: 10px 14px;
+            display: flex; align-items: center; gap: 10px;
+            z-index: 2000;
+            animation: slideDownNotif 0.5s ease forwards, slideUpNotif 0.5s ease 4.5s forwards;
+            cursor: pointer;
+        }
+        [data-theme="dark"] .support-notification {
+            background: rgba(45, 42, 62, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--primary);
+        }
+        .support-notification img { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--primary); object-fit: cover; }
+        .support-notification .notif-info { flex: 1; }
+        .support-notification .notif-name { font-size: 10px; font-weight: 800; color: var(--dark); }
+        .support-notification i { color: var(--text-light); font-size: 10px; }
+
+        @keyframes slideDownNotif { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUpNotif { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-20px); } }
+
         @media(max-width: 480px) { 
             .games-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
             .game-info { padding: 8px; }
@@ -211,6 +241,14 @@
         <div class="games-grid" id="gamesGrid"></div>
     </main>
 
+    <div class="support-notification" id="supportNotification" onclick="openSupportLink()">
+        <img src="https://cdn.imgurl.ir/uploads/v68396_InShot_20260817_190450653.jpg" alt="سازنده" draggable="false" oncontextmenu="return false;" ondragstart="return false;">
+        <div class="notif-info">
+            <div class="notif-name">امیرمهدی | Amirmahdi</div>
+        </div>
+        <i class="bi bi-chevron-left"></i>
+    </div>
+
     <script>
         (function() {
             var webApp = window.Eitaa?.WebApp;
@@ -228,44 +266,6 @@
             document.addEventListener('dragstart', function(e) { e.preventDefault(); });
             document.addEventListener('copy', function(e) { e.preventDefault(); });
             document.addEventListener('cut', function(e) { e.preventDefault(); });
-
-            function getSettings() {
-                try {
-                    var raw = localStorage.getItem('quizicoSettings');
-                    if (!raw) return { theme:'light', primaryColor:'#a855f7', animation:true, language:'fa' };
-                    var p = JSON.parse(raw);
-                    if (!p.theme) p.theme = 'light';
-                    if (!p.primaryColor) p.primaryColor = '#a855f7';
-                    if (p.animation === undefined) p.animation = true;
-                    if (!p.language) p.language = 'fa';
-                    return p;
-                } catch(e) { return { theme:'light', primaryColor:'#a855f7', animation:true, language:'fa' }; }
-            }
-
-            function hexToRgb(h) { var r = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(h); return r ? { r:parseInt(r[1],16), g:parseInt(r[2],16), b:parseInt(r[3],16) } : { r:168,g:85,b:247 }; }
-            function shadeColor(c,p){var r=hexToRgb(c);var rr=Math.max(0,Math.min(255,r.r+p));var gg=Math.max(0,Math.min(255,r.g+p));var bb=Math.max(0,Math.min(255,r.b+p));return '#'+((1<<24)+(rr<<16)+(gg<<8)+bb).toString(16).slice(1);}
-
-            function applyTheme() {
-                var s = getSettings();
-                var t = s.theme || 'light';
-                var p = s.primaryColor || '#a855f7';
-                document.documentElement.setAttribute('data-theme', t);
-                if (t === 'dark') {
-                    document.documentElement.style.setProperty('--primary', shadeColor(p, 40));
-                    document.documentElement.style.setProperty('--primary-dark', p);
-                    document.documentElement.style.setProperty('--primary-light', shadeColor(p, 80));
-                    document.documentElement.style.setProperty('--primary-rgb', hexToRgb(shadeColor(p, 40)).r + ',' + hexToRgb(shadeColor(p, 40)).g + ',' + hexToRgb(shadeColor(p, 40)).b);
-                } else {
-                    document.documentElement.style.setProperty('--primary', p);
-                    document.documentElement.style.setProperty('--primary-dark', shadeColor(p, -30));
-                    document.documentElement.style.setProperty('--primary-light', shadeColor(p, 50));
-                    document.documentElement.style.setProperty('--primary-rgb', hexToRgb(p).r + ',' + hexToRgb(p).g + ',' + hexToRgb(p).b);
-                }
-                if (s.animation === false) { document.documentElement.setAttribute('data-animation', 'off'); }
-                else { document.documentElement.removeAttribute('data-animation'); }
-            }
-
-            applyTheme();
 
             var games = [
                 {
@@ -320,6 +320,19 @@
                     window.open(link, '_blank');
                 }
             };
+
+            window.openSupportLink = function() {
+                if (webApp && webApp.openEitaaLink) {
+                    webApp.openEitaaLink('https://eitaa.com/Amirmahdi_code');
+                } else {
+                    window.open('https://eitaa.com/Amirmahdi_code', '_blank');
+                }
+            };
+
+            setTimeout(function() {
+                var notif = document.getElementById('supportNotification');
+                if (notif) { notif.style.display = 'none'; }
+            }, 5000);
         })();
     </script>
 </body>

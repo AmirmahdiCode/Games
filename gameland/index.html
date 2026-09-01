@@ -85,7 +85,7 @@
             border-bottom: 1px solid var(--primary);
         }
 
-        .header-inner { display: flex; align-items: center; justify-content: space-between; max-width: 600px; margin: 0 auto; }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; max-width: 800px; margin: 0 auto; }
         .header-right { display: flex; align-items: center; gap: 10px; }
 
         .header-logo {
@@ -97,14 +97,14 @@
             overflow: hidden; padding: 2px;
             border: 1px solid var(--primary);
         }
-        .header-logo img { width: 100%; height: 100%; object-fit: contain; }
+        .header-logo img { width: 100%; height: 100%; object-fit: cover; }
         .header-title { font-size: 18px; font-weight: 800; color: var(--dark); }
         .header-title .t-accent { color: var(--primary); }
         .header-subtitle { font-size: 8px; color: var(--text-light); }
 
         .main-container {
             position: relative; z-index: 5;
-            max-width: 600px; width: 100%;
+            max-width: 800px; width: 100%;
             margin: 16px auto; padding: 0 12px 90px;
             display: flex; flex-direction: column; gap: 12px;
         }
@@ -117,7 +117,18 @@
         }
         .section-title i { color: var(--primary); }
 
-        .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .games-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 12px; 
+        }
+
+        @media(min-width: 768px) {
+            .games-grid { 
+                grid-template-columns: repeat(4, 1fr); 
+                gap: 16px;
+            }
+        }
 
         .game-card {
             background: var(--card-bg); border: var(--border); border-radius: var(--radius);
@@ -171,14 +182,12 @@
         .game-status.soon { background: #fef3c7; color: #d97706; }
         .game-arrow { color: var(--text-light); font-size: 10px; }
 
-        .empty-state {
-            text-align: center; padding: 40px 20px;
-            color: var(--text-light); font-size: 10px;
-            background: var(--card-bg); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+        @media(max-width: 480px) { 
+            .games-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .game-info { padding: 8px; }
+            .game-title { font-size: 10px; }
+            .game-desc { font-size: 7px; }
         }
-        .empty-state i { font-size: 40px; color: var(--primary); margin-bottom: 10px; display: block; }
-
-        @media(max-width: 480px) { .games-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -188,7 +197,7 @@
     <header class="header">
         <div class="header-inner">
             <div class="header-right">
-                <div class="header-logo"><img src="https://cdn.imgurl.ir/uploads/f30974_InShot_20260821_174101103.png" alt="GameLand" draggable="false" oncontextmenu="return false;" ondragstart="return false;"></div>
+                <div class="header-logo"><img src="https://cdn.imgurl.ir/uploads/f054057_IMG_20260901_164903_324.jpg" alt="GameLand" draggable="false" oncontextmenu="return false;" ondragstart="return false;"></div>
                 <div>
                     <div class="header-title">گیم<span class="t-accent">لند</span></div>
                     <div class="header-subtitle">مرکز بازی‌های سرگرم‌کننده</div>
